@@ -1,0 +1,29 @@
+# Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen generate
+name: AirSwitchCompanion
+options:
+  bundleIdPrefix: app.airswitch
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  AirSwitchCompanion:
+    type: application
+    platform: iOS
+    sources: [AirSwitchCompanion]
+    info:
+      path: AirSwitchCompanion/Info.plist
+      properties:
+        CFBundleDisplayName: AirSwitch
+        UILaunchScreen: {}
+        UIBackgroundModes: [bluetooth-peripheral]
+        NSBluetoothAlwaysUsageDescription: "AirSwitch Companion uses Bluetooth to share this iPhone's call state and audio route with AirSwitch on your Android phone. Nothing leaves your two phones."
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.airswitch.companion
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        # Set your Apple ID team in Xcode > Signing & Capabilities.
+        DEVELOPMENT_TEAM: ""
