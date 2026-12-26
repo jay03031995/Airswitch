@@ -24,24 +24,25 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Unit tests
         run: ./gradlew --no-daemon testDebugUnitTest
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+      - name: Build release APK (R8-optimised, signed)
+        run: ./gradlew --no-daemon assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: AirSwitch-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: AirSwitch-release-apk
+          path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
       - name: Publish APK as a release and on the apk-build branch
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/AirSwitch-debug.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/AirSwitch.apk"
           gh release delete latest-debug -y --cleanup-tag || true
-          gh release create latest-debug "$RUNNER_TEMP/AirSwitch-debug.apk" --prerelease \
-            --title "AirSwitch debug build" --notes "Debug APK built from ${GITHUB_SHA::7}. Install on the Nothing Phone."
-          mkdir "$RUNNER_TEMP/apkbranch" && cp "$RUNNER_TEMP/AirSwitch-debug.apk" "$RUNNER_TEMP/apkbranch/"
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest "$RUNNER_TEMP/AirSwitch.apk" \
+            --title "AirSwitch" --notes "Release APK built from ${GITHUB_SHA::7}. Install on the Nothing Phone."
+          mkdir "$RUNNER_TEMP/apkbranch" && cp "$RUNNER_TEMP/AirSwitch.apk" "$RUNNER_TEMP/apkbranch/"
           cd "$RUNNER_TEMP/apkbranch"
           git init -q && git checkout -q -b apk-build && git add . 
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Debug APK from ${GITHUB_SHA::7}"
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Release APK from ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-build
