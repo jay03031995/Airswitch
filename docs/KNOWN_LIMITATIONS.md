@@ -55,8 +55,6 @@ app does about each.
 
 - All non-UI Android code (monitors, automation, companion link, notifications, services) was
   compiled against the Android 15 (API 35) framework, and the 18 JVM unit tests pass.
-- The Compose UI, DataStore/Room layer and the full APK could not be built in the environment that
-  produced this code (Google's Maven repository was not reachable there). Build them in Android
-  Studio as described in SETUP.md and fix any small compile issues the IDE flags.
-- The iPhone companion was written but not compiled (no Mac/Xcode in that environment).
+- The full debug APK (Compose UI included) builds on GitHub Actions in the private repo, and the unit tests pass there.
+- The iPhone companion was written but not compiled (it needs a Mac with Xcode).
 - Nothing was run on real devices yet; use TESTING_CHECKLIST.md.
